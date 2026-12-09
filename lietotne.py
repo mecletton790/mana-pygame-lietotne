@@ -32,17 +32,17 @@ class Button:
         self.current_color = base_color
 
     def draw(self, surface):
-        # Change color on hover
+        # Mainīt pogas krāsu, ja pele ir virs tās
         mouse_pos = pygame.mouse.get_pos()
         if self.rect.collidepoint(mouse_pos):
             self.current_color = self.hover_color
         else:
             self.current_color = self.base_color
 
-        # Draw button rectangle with rounded corners
+        # Zīmēt pogu ar noapaļotiem stūriem
         pygame.draw.rect(surface, self.current_color, self.rect, border_radius=8)
 
-        # Render and center the text
+        # Rakstīt pogas tekstu centrā
         text_surf = font.render(self.text, True, (255, 255, 255))
         text_rect = text_surf.get_rect(center=self.rect.center)
         surface.blit(text_surf, text_rect)
@@ -53,10 +53,10 @@ class Button:
                 return True
         return False
 
-# Create a button instance
+# Izveidot pogu
 start_button = Button(200, 160, 200, 60, "Sākt spēli.", (70, 130, 180), (100, 160, 210))
 
-# Main game loop
+# Galvenais spēles cikls
 while True:
     screen.fill((30, 30, 30))
 
