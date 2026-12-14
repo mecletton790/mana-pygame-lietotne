@@ -4,14 +4,21 @@ import pygame
 import random
 import sys
 
-x = random.randint(1, 100)
-y = random.randint(1, 100)
-print("Cik ir ", x, "+", y, "?")
-a = int(x + y)
+pygame.init()
 
-b = int(input("Ievadi pareizo atbildi: "))
+WIDTH, HEIGHT = 800, 600
+ROUND_TIME = 30
 
-if b == a:
-    print("Pareizi!")
-if b != a:
-    print("Nepareizi! Pareizā atbilde ir: ", a)
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Matemātikas spēle")
+pulkstenis = pygame.time.Clock()
+
+titula_fonts = pygame.font.SysFont("Arial", 48, bold=True)
+teksta_fonts = pygame.font.SysFont("Arial", 32)
+hud_fonts = pygame.font.SysFont("Arial", 24)
+
+fona_krasa = (30, 30, 30)
+teksta_krasa = (255, 255, 255)
+akcenta_krasa = (100, 200, 100)
+laba_krasa = (0, 255, 0)
+slikta_krasa = (255, 0, 0)
