@@ -32,8 +32,8 @@ atsauksmes_krasa = TEKSTA_KRASA
 sakuma_tiksi = pygame.time.get_ticks()
 
 maks_skaitlis = min(12 + punkti, 50)
-darbiba = random.choice(["+", "-", "*"])
-if darbiba == "*":
+darbība = random.choice(["+", "-", "*"])
+if darbība == "*":
     a = random.randint(2, min(12, maks_skaitlis))
     b = random.randint(2, 12)
     jautajuma_teksts = f"{a} x {b}"
@@ -41,10 +41,10 @@ if darbiba == "*":
 else:
     a = random.randint(1, maks_skaitlis)
     b = random.randint(1, maks_skaitlis)
-    if darbiba == "-" and b > a:
+    if darbība == "-" and b > a:
         a, b = b, a
-    jautajuma_teksts = f"{a} - {b}" if darbiba == "-" else f"{a} + {b}"
-atbilde = a - b if darbiba == "-" else a + b
+    jautajuma_teksts = f"{a} - {b}" if darbība == "-" else f"{a} + {b}"
+    atbilde = a - b if darbība == "-" else a + b
 
 while True:
     pagajusais_laiks = (pygame.time.get_ticks() - sakuma_tiksi) / 1000
@@ -56,14 +56,14 @@ while True:
             pygame.quit()
             sys.exit()
 
-            if notikums.type == pygame.KEYDOWN:
-                if spele_beigusies and notikums.key == pygame.K_r:
-                    punkti = 0
-                    serija = 0
-                    lietotaja_ievade = ""
-                    atsauksme = ""
-                    sakuma_tiksi = pygame.time.get_ticks()
-                    maks_skaitlis = min(12 + punkti, 50)
+        if notikums.type == pygame.KEYDOWN:
+            if spele_beigusies and notikums.key == pygame.K_r:
+                punkti = 0
+                serija = 0
+                lietotaja_ievade = ""
+                atsauksme = ""
+                sakuma_tiksi = pygame.time.get_ticks()
+                maks_skaitlis = min(12 + punkti, 50)
                 darbība = random.choice(["+", "-", "*"])
                 if darbība == "*":
                     a = random.randint(2, min(12, maks_skaitlis))
